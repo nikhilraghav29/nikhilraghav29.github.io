@@ -174,7 +174,7 @@
     .foot a { color: var(--muted); text-decoration: underline; text-underline-offset: 0.18em; }
     .foot a:hover { color: var(--ink); }
 
-    @media (max-width: 72rem) {
+    @media (max-width: 48rem) {   /* below tablet width the section links move under the name */
       .top-inner { flex-direction: column; align-items: flex-start; gap: 0.1rem; padding-block: 0.55rem 0.25rem; }
       /* the header links scroll sideways here; the right edge fades out to hint that there are more */
       .nav { width: 100%; padding-right: 2rem; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
@@ -229,15 +229,10 @@
     <nav class="nav" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#news">News</a>
-      <a href="#research">Research</a>
-      <a href="#education">Education</a>
-      <a href="#experience">Experience</a>
       <a href="#publications">Publications</a>
-      <a href="#challenges">Challenges</a>
+      <a href="#experience">Experience</a>
       <a href="#awards">Awards</a>
       <a href="#talks">Talks</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#outreach">Outreach</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -304,7 +299,7 @@
     </div>
   </section>
 
-  <section id="research">
+  <section id="research" data-nav="about">
     <div class="wrap">
       <h2>Research interests</h2>
       <div class="body">
@@ -321,7 +316,7 @@
   </section>
 
   <!-- ============================ EDUCATION ============================ -->
-  <section id="education">
+  <section id="education" data-nav="experience">
     <div class="wrap">
       <h2>Education</h2>
       <div class="body">
@@ -426,7 +421,7 @@
   </section>
 
   <!-- ============================ AI CHALLENGES ============================ -->
-  <section id="challenges">
+  <section id="challenges" data-nav="publications">
     <div class="wrap">
       <h2>Challenges</h2>
       <div class="body">
@@ -467,7 +462,7 @@
   </section>
 
   <!-- ============================ TEACHING & SERVICE ============================ -->
-  <section id="teaching">
+  <section id="teaching" data-nav="talks">
     <div class="wrap">
       <h2>Teaching and service</h2>
       <div class="body">
@@ -482,7 +477,7 @@
   </section>
 
   <!-- ============================ OUTREACH ============================ -->
-  <section id="outreach">
+  <section id="outreach" data-nav="talks">
     <div class="wrap">
       <h2>Outreach</h2>
       <div class="body">
@@ -597,12 +592,22 @@
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
       navLinks.forEach(function (a) { a.removeAttribute('aria-current'); });
-      var link = linkFor[entry.target.id];
+      // sections without their own header link (e.g. Education) light up the link they belong to (Experience)
+      var link = linkFor[entry.target.dataset.nav || entry.target.id];
       if (link) link.setAttribute('aria-current', 'true');
     });
   }, { rootMargin: '-25% 0px -65% 0px' });   // a section counts as "current" when it crosses the upper part of the screen
 
   document.querySelectorAll('main section[id]').forEach(function (s) { watcher.observe(s); });
+
+  // At the very bottom of the page the last section (Contact) is too short to reach the upper part of the screen,
+  // so highlight it directly once the visitor has scrolled to the end.
+  window.addEventListener('scroll', function () {
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      navLinks.forEach(function (a) { a.removeAttribute('aria-current'); });
+      navLinks[navLinks.length - 1].setAttribute('aria-current', 'true');
+    }
+  }, { passive: true });
 </script>
 
 <script>
