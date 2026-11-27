@@ -190,6 +190,16 @@
       html { scroll-behavior: auto; }
     }
 
+    /* News: date on the left, text on the right */
+    .news { list-style: none; margin: 0; padding: 0; }
+    .news li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.75rem; padding-block: 0.3rem; }
+    .news .when { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; padding-top: 0.1rem; white-space: nowrap; }
+    /* Availability box at the end of About */
+    .callout { margin-top: 1.25rem; padding: 0.9rem 1.1rem; background: #eff4ff; border-left: 3px solid var(--spk-a); border-radius: 6px; }
+    .callout p { margin: 0; font-weight: 500; }
+    .callout .callout-links { margin-top: 0.4rem; font-weight: 600; font-size: 0.92rem; }
+    .callout .callout-links a + a { margin-left: 1rem; }
+    @media (max-width: 30rem) { .news li { grid-template-columns: 1fr; gap: 0; } }
   </style>
 </head>
 
@@ -218,6 +228,7 @@
     <a class="brand" href="#top">Nikhil Raghav</a>
     <nav class="nav" aria-label="Sections">
       <a href="#about">About</a>
+      <a href="#news">News</a>
       <a href="#research">Research</a>
       <a href="#education">Education</a>
       <a href="#experience">Experience</a>
@@ -269,12 +280,30 @@
         <p>I am jointly supervised by <a href="https://cs.rkmvu.ac.in/~sp/" target="_blank" rel="noopener">Swami Punyeshwarananda</a> (RKMVERI, Belur) and <a href="https://sahidullahmd.github.io/" target="_blank" rel="noopener">Dr.&nbsp;Md&nbsp;Sahidullah</a> (TCG CREST).</p>
         <p>Before starting my PhD, I completed a B.Sc. (Hons.) in Mathematics at the University of Delhi and an M.Sc. in Applied Mathematics at the Indian Institute of Technology (IIT) Mandi. During my master's, I spent a semester as a DAAD scholar at the Communications Theory Lab, TU Dresden, Germany, where I worked on an ill-posed inverse problem in image processing.</p>
         <p>My hobbies include teaching applied mathematics, playing soccer, trekking, and practising yoga and meditation.</p>
-        <p><strong>Currently, I am actively looking for industrial research opportunities across the broad applications of speech and audio AI.</strong></p>
+        <div class="callout">
+          <p>Currently, I am actively looking for industrial research opportunities across the broad applications of speech and audio AI.</p>
+          <p class="callout-links"><a href="https://drive.google.com/file/d/1f6TY5CWUwULyFHLIvMq1fwQjVlboNgd0/view?usp=sharing" target="_blank" rel="noopener">CV</a> <a href="mailto:nikhil.raghav.92@tcgcrest.org">Email</a></p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ============================ RESEARCH ============================ -->
+  <section id="news">
+    <div class="wrap">
+      <h2>News</h2>
+      <div class="body">
+        <!-- One line per update, newest first. Keep about 4 to 6 items; delete the oldest when adding a new one. -->
+        <ul class="news">
+          <li><span class="when">Sep 2026</span><span>Gave an invited talk at RKMVERI, Belur, on causal insights into speaker diarization.</span></li>
+          <li><span class="when">Apr 2026</span><span>Released <em>DiariZen Explained</em>, a tutorial on the open-source diarization pipeline, on <a href="https://arxiv.org/abs/2604.21507" target="_blank" rel="noopener">arXiv</a> with <a href="https://github.com/nikhilraghav29/diarizen-tutorial" target="_blank" rel="noopener">code</a>.</span></li>
+          <li><span class="when">Mar 2026</span><span>Placed 5th of 11 teams in Phase I of the DISPLACE-M Challenge; <a href="https://arxiv.org/abs/2603.02030" target="_blank" rel="noopener">system description</a> on arXiv.</span></li>
+          <li><span class="when">Jan 2026</span><span>Released MK-SGC-SC, multiple-kernel sparse graph construction for spectral clustering, on <a href="https://arxiv.org/abs/2601.19946" target="_blank" rel="noopener">arXiv</a> with <a href="https://github.com/nikhilraghav29/MK-SGC-SC" target="_blank" rel="noopener">code</a>.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="research">
     <div class="wrap">
       <h2>Research interests</h2>
