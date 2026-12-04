@@ -173,6 +173,9 @@
     .foot { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
     .foot a { color: var(--muted); text-decoration: underline; text-underline-offset: 0.18em; }
     .foot a:hover { color: var(--ink); }
+    .quote { max-width: 36rem; margin: 0 auto 1rem; font-size: 0.95rem; line-height: 1.6; }
+    .quote p { margin: 0; font-style: italic; color: var(--ink); opacity: 0.8; }
+    .quote cite { display: block; margin-top: 0.4rem; font-style: normal; font-size: 0.85rem; }
 
     @media (max-width: 48rem) {   /* below tablet width the section links move under the name */
       .top-inner { flex-direction: column; align-items: flex-start; gap: 0.1rem; padding-block: 0.55rem 0.25rem; }
@@ -510,7 +513,12 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 Nikhil Raghav. Last updated November 2026.</span>
+    <!-- A favourite quote, shown above the copyright line -->
+    <blockquote class="quote">
+      <p>&ldquo;The moment you fear, you are nobody. It is fear that is the great cause of misery in the world. It is fear that is the greatest of all superstitions. It is the fear that is the cause of our woes, and it is fearlessness that brings heaven in a moment.&rdquo;</p>
+      <cite>&mdash; Swami Vivekananda</cite>
+    </blockquote>
+    <span>© 2026 Nikhil Raghav. Last updated December 2026.</span>
     <a href="#top">Back to top</a>
   </div>
 </footer>
