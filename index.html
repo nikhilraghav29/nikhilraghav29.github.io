@@ -119,6 +119,7 @@
 
     /* ---------- The waveform animation under the links (drawn by the script at the bottom of this file) ---------- */
     .diar { display: block; width: 100%; max-width: 52rem; height: 64px; margin: 1.5rem auto 0; }
+    .diar-cap { max-width: 52rem; margin: 0.5rem auto 0; font-size: 0.75rem; color: var(--muted); }
 
     /* ---------- Sections: one narrow centred column (about 690px wide), heading above content ---------- */
     main section > .wrap { max-width: 52rem; padding-inline: 1rem; }
@@ -261,6 +262,7 @@
 
     <!-- The waveform animation: one conversation, coloured by speaker. It is decoration, so screen readers skip it (aria-hidden). -->
     <canvas id="diar" class="diar" aria-hidden="true"></canvas>
+    <p class="diar-cap">Two speakers taking turns &mdash; the signal a diarization system has to untangle.</p>
 
   </div>
 
@@ -618,7 +620,7 @@
     var ctx = canvas.getContext('2d');
 
     // Speaker turns as [start, end, speaker], with time scaled to 0..1 across the canvas
-    var turns = [[0.02, 0.20, 'A'], [0.24, 0.44, 'B'], [0.49, 0.70, 'A'], [0.75, 0.97, 'B']];
+    var turns = [[0.02, 0.26, 'A'], [0.30, 0.38, 'B'], [0.42, 0.52, 'A'], [0.56, 0.80, 'B'], [0.84, 0.97, 'A']];
 
     var tokens = getComputedStyle(document.documentElement);
     var colour = {
